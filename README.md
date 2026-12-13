@@ -13,7 +13,7 @@ Portal inicial para las divisiones juveniles de la Asociación Atlética Estudia
 
 ## 1. Publicar en GitHub Pages
 
-1. Crear un repositorio en GitHub, por ejemplo `estudiantes-juveniles`.
+1. Usar el repositorio `Enzunaaa/JuvenilesAAE`.
 2. Subir todos los archivos y la carpeta `assets` manteniendo la estructura.
 3. Ir a **Settings → Pages**.
 4. En **Build and deployment**, seleccionar **Deploy from a branch**.
@@ -30,7 +30,7 @@ Portal inicial para las divisiones juveniles de la Asociación Atlética Estudia
 6. Autorizar los permisos solicitados.
 7. Volver a la planilla: se crearán las hojas y encabezados iniciales.
 
-La hoja `CATEGORIAS` se carga inicialmente con Femenino (Primera, Sub 15 y Sub 13) y AFA (Cuarta a Novena). Cancha Chica y Cancha Grande quedan preparadas para agregar las categorías confirmadas posteriormente.
+La hoja `CATEGORIAS` se carga inicialmente con Femenino (Primera, Sub 15 y Sub 13) y AFA (Cuarta a Novena). Agregá las categorías de Cancha Chica y Cancha Grande cuando el club confirme sus divisiones.
 
 ## 3. Publicar el servicio de Apps Script
 
@@ -99,3 +99,10 @@ No cargar DNI, domicilio, teléfonos personales, datos médicos ni información 
 ## Nota sobre el alcance de esta primera entrega
 
 Esta versión deja implementada la estructura visual y la conexión inicial de lectura de categorías, fixture, resultados y entrenamientos. Las fichas completas de jugadores, planteles, noticias dinámicas, carrusel administrable y galerías por fecha quedan previstas en la base y se pueden incorporar en la siguiente iteración. No se incluye un panel de administración web: las actualizaciones se realizan directamente desde Google Sheets.
+
+
+## 8. Revisión técnica del repositorio
+- El sitio utiliza rutas relativas para CSS, JavaScript y el escudo, por lo que puede publicarse desde GitHub Pages en la raíz del repositorio.
+- El servicio de Apps Script es opcional mientras `API_URL` esté vacío; se muestran las categorías iniciales de demostración.
+- Los resultados, fixture y entrenamientos solo se muestran si la fila tiene `PUBLICAR=SI`.
+- Los botones de Drive y WhatsApp permanecen desactivados hasta que se completen sus datos en `config.js`.
