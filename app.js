@@ -60,6 +60,8 @@ function categoryList() {
     {area:"Femenino", categoria:"Primera División", descripcion:"Fútbol femenino"},
     {area:"Femenino", categoria:"Sub 15", descripcion:"Fútbol femenino"},
     {area:"Femenino", categoria:"Sub 13", descripcion:"Fútbol femenino"},
+    {area:"Cancha Chica", categoria:"Categorías infantiles", descripcion:"Divisiones a confirmar"},
+    {area:"Cancha Grande", categoria:"Categorías juveniles", descripcion:"Divisiones a confirmar"},
     {area:"AFA", categoria:"Cuarta", descripcion:"Juveniles AFA"},
     {area:"AFA", categoria:"Quinta", descripcion:"Juveniles AFA"},
     {area:"AFA", categoria:"Sexta", descripcion:"Juveniles AFA"},
@@ -81,7 +83,9 @@ function renderCategories() {
 }
 
 function renderFixture() {
-  const rows = portalData.fixture.filter(r => activeFixtureArea === "Todas" || r.area === activeFixtureArea)
+  const rows = portalData.fixture
+    .filter(r => isYes(r.publicar))
+    .filter(r => activeFixtureArea === "Todas" || r.area === activeFixtureArea)
     .filter(r => !r.estado || !["finalizado","suspendido"].includes(clean(r.estado).toLowerCase()));
   $("fixtureList").innerHTML = rows.length ? rows.map(r => `
     <article class="match-card">
@@ -108,14 +112,28 @@ function renderTrainings() {
 }
 
 function configureContactButtons() {
-  const photoLink = cfg.DRIVE_GALLERY_URL || "#";
-  $("photoButton").href = photoLink;
-  if (!cfg.DRIVE_GALLERY_URL) $("photoButton").classList.add("disabled");
-  const tryout = cfg.COORDINATOR_WHATSAPP
-    ? `https://wa.me/${cfg.COORDINATOR_WHATSAPP}?text=${encodeURIComponent(cfg.TRYOUT_MESSAGE || "")}` : "#";
-  $("tryoutButton").href = tryout;
-  if (!cfg.COORDINATOR_WHATSAPP) $("tryoutButton").classList.add("disabled");
-  // If a photographer's WhatsApp is configured, add the request action to each gallery link in future updates.
+  const photoLink = cfg.DRIVE_GALLERY_URL || "";
+  $("photoButton").href = photoLink || "#";
+  $("photoButton").classList.toggle("disabled", !photoLink);
+  $("photoButton").setAttribute("aria-disabled", String(!photoLink));
+
+  const photoNumber = clean(cfg.PHOTO_WHATSAPP).replace(/\\D/g, "");
+  const photoMessage = cfg.PHOTO_MESSAGE || "Hola, quisiera solicitar una fotografía de Juveniles de Estudiantes.";
+  const photoRequest = photoNumber
+    ? `https://wa.me/${photoNumber}?text=${encodeURIComponent(photoMessage)}`
+    : "";
+  if (photoRequest) {
+    $("photoButton").insertAdjacentHTML("afterend",
+      `<a class="button button-blue photo-request-button" href="${photoRequest}" target="_blank" rel="noopener">PEDIR MI FOTO POR WHATSAPP ↗</a>`);
+  }
+
+  const coordinator = clean(cfg.COORDINATOR_WHATSAPP).replace(/\\D/g, "");
+  const tryout = coordinator
+    ? `https://wa.me/${coordinator}?text=${encodeURIComponent(cfg.TRYOUT_MESSAGE || "")}`
+    : "";
+  $("tryoutButton").href = tryout || "#";
+  $("tryoutButton").classList.toggle("disabled", !tryout);
+  $("tryoutButton").setAttribute("aria-disabled", String(!tryout));
 }
 
 function setupFilters() {
