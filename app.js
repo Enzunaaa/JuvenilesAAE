@@ -177,12 +177,25 @@ function setupFilters() {
     $("fixtureFilters").querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
     renderFixture();
   });
-  $("areaGrid").addEventListener("click", e => {
-    const link = e.target.closest("a[data-area]");
-    if (!link) return;
-    activeArea = link.dataset.area;
+  const openArea = area => {
+    if (!area) return;
+    activeArea = area;
     $("categoryFilters").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.filter === activeArea));
     renderCategories();
+    $("categorias").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // Toda la tarjeta funciona como acceso; el enlace visible conserva su función.
+  $("areaGrid").addEventListener("click", e => {
+    const card = e.target.closest("[data-area-card]");
+    if (!card) return;
+    openArea(card.dataset.areaCard);
+  });
+  $("areaGrid").addEventListener("keydown", e => {
+    const card = e.target.closest("[data-area-card]");
+    if (!card || (e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault();
+    openArea(card.dataset.areaCard);
   });
 }
 
