@@ -78,8 +78,8 @@ function setupPortal() {
 }
 
 /**
- * Endpoint público de solo lectura.
- * Admite JSONP para evitar problemas CORS desde GitHub Pages.
+ * Endpoint público de solo lectura. No recibe ni almacena datos enviados por visitantes.
+ * Admite JSONP para evitar problemas CORS desde el sitio estático.
  */
 function doGet(e) {
   try {
@@ -100,6 +100,25 @@ function doGet(e) {
 }
 
 function getPublicData_() {
+  // Cache compartido entre visitantes: evita releer todas las hojas por cada visita.
+  const cache = CacheService.getScriptCache();
+  const cacheKey = "public_portal_payload_v1";
+  const cached = cache.get(cacheKey);
+  if (cached) {
+    try { return JSON.parse(cached); } catch (_) { /* reconstruir caché inválida */ }
+  }
+
+  const data = getPublicDataUncached_();
+  try {
+    const serialized = JSON.stringify(data);
+    if (serialized.length < 95000) cache.put(cacheKey, serialized, 60);
+  } catch (err) {
+    console.warn("No se pudo guardar la caché pública: " + err);
+  }
+  return data;
+}
+
+function getPublicDataUncached_() {
   return {
     categorias: readSheet_("CATEGORIAS", true).map(r => ({
       area: r.AREA, categoria: r.CATEGORIA, descripcion: r.DESCRIPCION, orden: r.ORDEN
