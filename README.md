@@ -106,3 +106,33 @@ Esta versión deja implementada la estructura visual y la conexión inicial de l
 - El servicio de Apps Script es opcional mientras `API_URL` esté vacío; se muestran las categorías iniciales de demostración.
 - Los resultados, fixture y entrenamientos solo se muestran si la fila tiene `PUBLICAR=SI`.
 - Los botones de Drive y WhatsApp permanecen desactivados hasta que se completen sus datos en `config.js`.
+
+
+## 9. Seguridad, rendimiento y concurrencia
+
+### Situación actual
+- El portal es un sitio estático: los visitantes no inician sesión ni envían datos al servidor.
+- El endpoint actual de Apps Script es público y de solo lectura. No debe transformarse en un endpoint de escritura sin autenticación, validación, protección antiabuso y controles de permisos.
+- El backend ahora usa caché compartida de Apps Script durante 60 segundos. El navegador conserva la última respuesta durante 5 minutos para reducir solicitudes simultáneas.
+- No publicar datos personales de menores. La información publicada es accesible por cualquier persona y puede ser copiada.
+
+### Recomendación para alta concurrencia
+Para una jornada con miles de familias entrando al mismo tiempo, conviene servir el contenido público desde una CDN y no consultar Google Sheets/Apps Script en cada visita. La arquitectura recomendada es:
+1. Cloudflare Pages para alojar el sitio estático detrás de su CDN.
+2. Cloudflare WAF y protección DDoS habilitados en el dominio.
+3. Datos públicos publicados como JSON estático o cacheados en el edge; Sheets queda como herramienta interna de edición.
+4. Apps Script reservado para tareas administrativas o generación/actualización de ese JSON, no como origen consultado por cada visitante.
+
+GitHub Pages tiene límites de uso y puede aplicar rate limiting. Cloudflare Pages permite reglas de seguridad y una capa CDN; para usar WAF/rate limiting sobre un dominio propio hay que configurar el dominio y la zona en Cloudflare. La configuración de abajo es una base para Cloudflare Pages y no la aplica GitHub Pages.
+
+### Cabeceras
+El archivo `_headers` agrega cabeceras de seguridad para Cloudflare Pages. Si se mantiene GitHub Pages, estas cabeceras no se aplican automáticamente. No afirmar que el sitio está protegido por WAF/DDoS hasta completar la configuración del dominio y verificarla en producción.
+
+### Checklist antes de abrir el portal
+- Activar HTTPS y redirigir HTTP a HTTPS.
+- Activar protección DDoS y reglas administradas del WAF en Cloudflare.
+- Configurar rate limiting solo para endpoints dinámicos/formularios; no limitar agresivamente archivos estáticos.
+- No poner claves API, contraseñas ni tokens en `config.js` o en archivos públicos del repositorio.
+- Mantener Sheets restringida al equipo autorizado y publicar únicamente datos aprobados.
+- Probar carga con una herramienta de pruebas controladas antes de anunciarlo a las familias.
+- Revisar autorizaciones de imagen y publicación de nombres de menores.
