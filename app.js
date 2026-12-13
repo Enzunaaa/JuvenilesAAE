@@ -143,7 +143,7 @@ function configureContactButtons() {
   $("photoButton").classList.toggle("disabled", !photoLink);
   $("photoButton").setAttribute("aria-disabled", String(!photoLink));
 
-  const photoNumber = clean(cfg.PHOTO_WHATSAPP).replace(/\\D/g, "");
+  const photoNumber = clean(cfg.PHOTO_WHATSAPP).replace(/\D/g, "");
   const photoMessage = cfg.PHOTO_MESSAGE || "Hola, quisiera solicitar una fotografía de Juveniles de Estudiantes.";
   const photoRequest = photoNumber
     ? `https://wa.me/${photoNumber}?text=${encodeURIComponent(photoMessage)}`
@@ -153,7 +153,7 @@ function configureContactButtons() {
       `<a class="button button-blue photo-request-button" href="${photoRequest}" target="_blank" rel="noopener">PEDIR MI FOTO POR WHATSAPP ↗</a>`);
   }
 
-  const coordinator = clean(cfg.COORDINATOR_WHATSAPP).replace(/\\D/g, "");
+  const coordinator = clean(cfg.COORDINATOR_WHATSAPP).replace(/\D/g, "");
   const tryout = coordinator
     ? `https://wa.me/${coordinator}?text=${encodeURIComponent(cfg.TRYOUT_MESSAGE || "")}`
     : "";
