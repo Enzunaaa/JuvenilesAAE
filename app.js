@@ -9,22 +9,40 @@ const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({'&'
 const clean = (v) => String(v ?? "").trim();
 const isYes = (v) => ["si","sí","true","1","publicar"].includes(clean(v).toLowerCase());
 
-function jsonp(url, timeoutMs = 10000) {
+const DATA_CACHE_KEY = "estudiantes_juveniles_public_data_v1";
+const DATA_CACHE_TTL = 5 * 60 * 1000;
+
+function jsonp(url, timeoutMs = 12000) {
   return new Promise((resolve, reject) => {
     const callback = "portalCallback_" + Math.random().toString(36).slice(2);
     const script = document.createElement("script");
     const timer = setTimeout(() => finish(new Error("Tiempo de espera agotado")), timeoutMs);
     function finish(err, data) {
       clearTimeout(timer);
-      delete window[callback];
+      try { delete window[callback]; } catch (_) { window[callback] = undefined; }
       script.remove();
       err ? reject(err) : resolve(data);
     }
     window[callback] = data => finish(null, data);
     script.onerror = () => finish(new Error("No se pudo conectar con la planilla"));
-    script.src = url + (url.includes("?") ? "&" : "?") + "callback=" + callback + "&_=" + Date.now();
-    document.body.appendChild(script);
+    script.src = url + (url.includes("?") ? "&" : "?") + "callback=" + callback;
+    script.async = true;
+    document.head.appendChild(script);
   });
+}
+
+function savePublicCache(data) {
+  try {
+    localStorage.setItem(DATA_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data }));
+  } catch (_) { /* El portal sigue funcionando aunque el navegador no permita almacenamiento. */ }
+}
+
+function readPublicCache() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(DATA_CACHE_KEY) || "null");
+    if (cached && cached.data && Date.now() - cached.savedAt < DATA_CACHE_TTL) return cached.data;
+  } catch (_) { /* Caché dañada: se vuelve a consultar el origen. */ }
+  return null;
 }
 
 async function loadPortalData() {
@@ -32,18 +50,26 @@ async function loadPortalData() {
     renderAll();
     return;
   }
+
+  const cached = readPublicCache();
+  if (cached) {
+    portalData = { ...portalData, ...cached };
+    renderAll();
+    return; // Evita golpear Apps Script en cada visita durante la ventana de caché.
+  }
+
   try {
-    const data = await jsonp(cfg.API_URL);
-    if (data && data.ok) {
-      portalData = { ...portalData, ...(data.data || {}) };
-      renderAll();
+    const response = await jsonp(cfg.API_URL);
+    if (response && response.ok && response.data) {
+      portalData = { ...portalData, ...response.data };
+      savePublicCache(response.data);
     } else {
-      throw new Error(data?.error || "Respuesta inválida");
+      throw new Error(response?.error || "Respuesta inválida");
     }
   } catch (err) {
-    console.warn("No se pudieron cargar los datos del portal:", err);
-    renderAll();
+    console.warn("No se pudieron actualizar los datos del portal:", err);
   }
+  renderAll();
 }
 
 function renderAll() {
