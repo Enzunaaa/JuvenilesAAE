@@ -160,6 +160,24 @@ function setupFilters() {
   });
 }
 
+function setupMotion() {
+  const targets = document.querySelectorAll(".section-heading, .area-card, .category-card, .match-card, .result-card, .split-section, .cta-content, .photo-section, .insta-inner, .quick-grid > a");
+  targets.forEach(el => el.classList.add("js-reveal"));
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach(el => el.classList.add("is-visible"));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+  targets.forEach(el => observer.observe(el));
+}
+
 function setupMenu() {
   const btn = $("menuToggle"), nav = $("mainNav");
   btn.addEventListener("click", () => {
