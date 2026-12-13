@@ -126,7 +126,7 @@ function getPublicDataUncached_() {
     fixture: readSheet_("FIXTURE", true).map(r => ({
       fecha: r.FECHA, dia: r.DIA, area: r.AREA, categoria: r.CATEGORIA,
       local: r.LOCAL, visitante: r.VISITANTE, horario: r.HORARIO,
-      cancha: r.CANCHA, estado: r.ESTADO
+      cancha: r.CANCHA, estado: r.ESTADO, publicar: r.PUBLICAR
     })),
     resultados: readSheet_("RESULTADOS", true).map(r => ({
       fecha: r.FECHA, area: r.AREA, categoria: r.CATEGORIA,
