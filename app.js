@@ -219,15 +219,6 @@ function setupFilters() {
     openCategoryActivity(card);
   });
 
-  const crest = $("crestTrigger");
-  if (crest) {
-    crest.addEventListener("click", () => {
-      crest.classList.remove("claw-active");
-      void crest.offsetWidth;
-      crest.classList.add("claw-active");
-      window.setTimeout(() => crest.classList.remove("claw-active"), 1250);
-    });
-  }
 }
 
 function setupMotion() {
