@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0798d2">
+  <meta name="description" content="Portal de Juveniles de la Asociación Atlética Estudiantes de Río Cuarto. Fixture, resultados, categorías, entrenamientos y fotografías.">
+  <title>Estudiantes Juveniles | Asociación Atlética Estudiantes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline">
+    <div class="container topline-inner">
+      <span>ASOCIACIÓN ATLÉTICA ESTUDIANTES · RÍO CUARTO</span>
+      <a href="https://www.instagram.com/estudiantesrio4cd/" target="_blank" rel="noopener">Instagram @estudiantesrio4cd ↗</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Estudiantes Juveniles, inicio">
+        <img src="assets/escudo-estudiantes.png" alt="Escudo oficial de Asociación Atlética Estudiantes">
+        <span><strong>ESTUDIANTES</strong><small>JUVENILES</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav">
+        <a href="#inicio">Inicio</a>
+        <a href="#areas">Categorías</a>
+        <a href="#fixture">Fixture</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#entrenamientos">Entrenamientos</a>
+        <a href="#pruebas">Pruebas</a>
+        <a href="#fotos">Fotos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-shape"></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> EL FUTURO SE CONSTRUYE JUGANDO</span>
+          <h1>EL CELESTE<br><em>SE VIVE</em><br>DESDE JUVENILES.</h1>
+          <p>Un espacio para seguir de cerca a nuestras categorías, conocer sus partidos, resultados, novedades y todo lo que sucede en las divisiones juveniles de Estudiantes.</p>
+          <div class="hero-actions">
+            <a class="button button-white" href="#fixture">VER PRÓXIMOS PARTIDOS</a>
+            <a class="button button-outline" href="#areas">CONOCÉ LAS CATEGORÍAS</a>
+          </div>
+        </div>
+        <div class="hero-crest">
+          <div class="crest-ring"><img src="assets/escudo-estudiantes.png" alt="Escudo oficial de Estudiantes"></div>
+          <span>ASOCIACIÓN ATLÉTICA<br>ESTUDIANTES · RÍO CUARTO</span>
+        </div>
+      </div>
+      <div class="hero-bottom"><span>FORMACIÓN</span><i></i><span>IDENTIDAD</span><i></i><span>FUTURO CELESTE</span></div>
+    </section>
+
+    <section class="quick-strip">
+      <div class="container quick-grid">
+        <a href="#fixture"><span class="quick-icon">▦</span><span><b>FIXTURE</b><small>Próximos encuentros</small></span><strong>↗</strong></a>
+        <a href="#resultados"><span class="quick-icon">◷</span><span><b>RESULTADOS</b><small>Partidos disputados</small></span><strong>↗</strong></a>
+        <a href="#fotos"><span class="quick-icon">▧</span><span><b>TUS FOTOGRAFÍAS</b><small>Encontrá y pedí tu foto</small></span><strong>↗</strong></a>
+        <a href="#pruebas"><span class="quick-icon">＋</span><span><b>PRUEBAS</b><small>Sumate al Celeste</small></span><strong>↗</strong></a>
+      </div>
+    </section>
+
+    <section class="section container" id="areas">
+      <div class="section-heading">
+        <div><span class="section-kicker">NUESTRAS DIVISIONES</span><h2>UN CLUB. <em>MUCHAS HISTORIAS.</em></h2></div>
+        <p>Accedé a cada área y conocé sus categorías, planteles, cuerpos técnicos y actividad deportiva.</p>
+      </div>
+      <div class="area-grid" id="areaGrid">
+        <article class="area-card area-female">
+          <div class="area-number">01</div><span class="area-tag">FÚTBOL</span>
+          <h3>FEMENINO</h3><p>Primera División · Sub 15 · Sub 13</p>
+          <a href="#categorias" data-area="Femenino">VER CATEGORÍAS <b>↗</b></a>
+        </article>
+        <article class="area-card area-small">
+          <div class="area-number">02</div><span class="area-tag">FÚTBOL</span>
+          <h3>CANCHA<br>CHICA</h3><p>Fútbol infantil y formativo</p>
+          <a href="#categorias" data-area="Cancha Chica">VER CATEGORÍAS <b>↗</b></a>
+        </article>
+        <article class="area-card area-large">
+          <div class="area-number">03</div><span class="area-tag">FÚTBOL</span>
+          <h3>CANCHA<br>GRANDE</h3><p>Divisiones juveniles</p>
+          <a href="#categorias" data-area="Cancha Grande">VER CATEGORÍAS <b>↗</b></a>
+        </article>
+        <article class="area-card area-afa">
+          <div class="area-number">04</div><span class="area-tag">COMPETENCIA NACIONAL</span>
+          <h3>AFA</h3><p>Cuarta · Quinta · Sexta · Séptima · Octava · Novena</p>
+          <a href="#categorias" data-area="AFA">VER CATEGORÍAS <b>↗</b></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="categorias">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">DIVISIONES Y PLANTELES</span><h2>CADA CATEGORÍA<br><em>TIENE SU LUGAR.</em></h2></div>
+          <p>La información de planteles y cuerpos técnicos se incorporará progresivamente cuando el club la confirme.</p>
+        </div>
+        <div class="filter-row" id="categoryFilters">
+          <button class="filter active" data-filter="Todas">Todas</button>
+          <button class="filter" data-filter="Femenino">Femenino</button>
+          <button class="filter" data-filter="Cancha Chica">Cancha chica</button>
+          <button class="filter" data-filter="Cancha Grande">Cancha grande</button>
+          <button class="filter" data-filter="AFA">AFA</button>
+        </div>
+        <div class="category-grid" id="categoryGrid">
+          <div class="loading-card">Cargando categorías…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="fixture">
+      <div class="section-heading">
+        <div><span class="section-kicker">AGENDA DEPORTIVA</span><h2>PRÓXIMOS <em>PARTIDOS.</em></h2></div>
+        <p>Consultá cuándo juega cada división, contra quién y dónde se disputa el encuentro.</p>
+      </div>
+      <div class="filter-row compact" id="fixtureFilters">
+        <button class="filter active" data-filter="Todas">Todas</button>
+        <button class="filter" data-filter="Femenino">Femenino</button>
+        <button class="filter" data-filter="Cancha Chica">Cancha chica</button>
+        <button class="filter" data-filter="Cancha Grande">Cancha grande</button>
+        <button class="filter" data-filter="AFA">AFA</button>
+      </div>
+      <div class="match-list" id="fixtureList"><div class="empty-state">Los próximos partidos se publicarán aquí cuando se confirme el calendario.</div></div>
+    </section>
+
+    <section class="section results-section" id="resultados">
+      <div class="container">
+        <div class="section-heading light">
+          <div><span class="section-kicker">FECHAS DISPUTADAS</span><h2>RESULTADOS <em>CELESTES.</em></h2></div>
+          <p>Todos los marcadores de nuestras divisiones, organizados para encontrarlos fácilmente.</p>
+        </div>
+        <div class="results-list" id="resultsList"><div class="empty-state empty-dark">Los resultados aparecerán aquí una vez que sean cargados.</div></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="entrenamientos">
+      <div class="container split-section">
+        <div>
+          <span class="section-kicker">TRABAJO Y FORMACIÓN</span>
+          <h2>EL CAMINO<br><em>SE ENTRENA.</em></h2>
+          <p class="section-intro">Conocé los días, horarios y lugares de entrenamiento de cada división juvenil.</p>
+          <p class="muted">La planificación semanal se irá completando a medida que coordinación confirme la información de cada categoría.</p>
+        </div>
+        <div class="info-panel">
+          <div class="panel-top"><span>PLANIFICACIÓN SEMANAL</span><b>ENTRENAMIENTOS</b></div>
+          <div id="trainingList"><div class="empty-state">Próximamente se publicarán los días y horarios.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" id="pruebas">
+      <div class="container cta-content">
+        <div><span class="section-kicker">TU PRÓXIMO PASO PUEDE SER CELESTE</span><h2>¿QUERÉS FORMAR<br>PARTE DE <em>ESTUDIANTES?</em></h2><p>Consultá por las pruebas y oportunidades de incorporación a nuestras divisiones juveniles.</p></div>
+        <a class="button button-dark" id="tryoutButton" href="#" target="_blank" rel="noopener">CONSULTAR POR PRUEBAS ↗</a>
+      </div>
+    </section>
+
+    <section class="section container photo-section" id="fotos">
+      <div class="photo-copy">
+        <span class="section-kicker">LOS RECUERDOS TAMBIÉN JUEGAN</span>
+        <h2>¿BUSCÁS<br><em>TU FOTO?</em></h2>
+        <p>Ingresá al álbum de fotografías de los partidos y actividades. Encontrá tu imagen y solicitá tu foto a través de WhatsApp.</p>
+        <a class="button button-blue" id="photoButton" href="#" target="_blank" rel="noopener">VER FOTOGRAFÍAS ↗</a>
+        <small>El acceso a los álbumes se habilitará cuando se publiquen los enlaces de cada fecha.</small>
+      </div>
+      <div class="photo-placeholder">
+        <div class="photo-frame"><span>GALERÍA OFICIAL</span><b>FOTOGRAFÍAS<br>DE JUVENILES</b><small>IMÁGENES REALES DEL CLUB</small></div>
+        <div class="photo-caption">PARTIDOS · ENTRENAMIENTOS · EQUIPOS</div>
+      </div>
+    </section>
+
+    <section class="instagram-band">
+      <div class="container insta-inner">
+        <div><span class="section-kicker">SEGUÍ TODA LA ACTUALIDAD</span><h2>EL CELESTE<br>EN <em>REDES.</em></h2></div>
+        <div class="insta-handle"><span class="insta-mark">◎</span><div><b>@estudiantesrio4cd</b><small>Instagram oficial indicado para el portal</small></div><a href="https://www.instagram.com/estudiantesrio4cd/" target="_blank" rel="noopener">SEGUIR ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><img src="assets/escudo-estudiantes.png" alt=""><div><b>ESTUDIANTES JUVENILES</b><span>ASOCIACIÓN ATLÉTICA ESTUDIANTES<br>RÍO CUARTO · CÓRDOBA</span></div></div>
+      <div class="footer-links"><a href="#areas">Categorías</a><a href="#fixture">Fixture</a><a href="#resultados">Resultados</a><a href="#fotos">Fotografías</a><a href="https://www.instagram.com/estudiantesrio4cd/" target="_blank" rel="noopener">Instagram ↗</a></div>
+    </div>
+    <div class="footer-bottom"><div class="container"><span>ESTUDIANTES JUVENILES</span><span>IDENTIDAD · FORMACIÓN · FUTURO</span></div></div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
