@@ -107,22 +107,11 @@ body{background:#f8fcff}
 }
 
 
-/* ===== INTERACCIONES DEL LEÓN Y ACCESOS DEL CLUB ===== */
-.crest-trigger{position:relative;padding:0;color:inherit;cursor:pointer;appearance:none;-webkit-appearance:none;overflow:visible}
-.crest-trigger img{position:relative;z-index:2;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s ease}
-.crest-trigger:hover{transform:translateY(-5px) scale(1.035);box-shadow:0 0 0 18px #ffffff0c,0 0 75px #d4f6ff88}
-.crest-trigger:hover img{transform:rotate(-5deg) scale(1.06);filter:drop-shadow(0 8px 12px #06334b55)}
-.crest-trigger:focus-visible{outline:3px solid #ffda75;outline-offset:8px}
-.lion-claw{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transform:scale(.7) rotate(-13deg)}
-.lion-claw i{position:absolute;top:17%;left:48%;height:68%;width:9px;border-radius:99px;background:linear-gradient(90deg,#fff 0%,#e9fbff 48%,#ffffffaa 100%);box-shadow:0 0 10px #fff,0 0 25px #dff8ff;transform:rotate(23deg) scaleY(0);transform-origin:top}
-.lion-claw i:nth-child(2){left:62%;top:12%;height:74%;transform:rotate(23deg) scaleY(0)}
-.lion-claw i:nth-child(3){left:76%;top:19%;height:65%;transform:rotate(23deg) scaleY(0)}
-.crest-trigger.claw-active .lion-claw{opacity:1;animation:clawFlash 1.15s ease forwards}
-.crest-trigger.claw-active .lion-claw i{animation:clawSlash .72s cubic-bezier(.15,.8,.25,1) forwards}
-.crest-trigger.claw-active .lion-claw i:nth-child(2){animation-delay:.07s}
-.crest-trigger.claw-active .lion-claw i:nth-child(3){animation-delay:.14s}
-@keyframes clawSlash{0%{transform:rotate(23deg) scaleY(0);opacity:0}35%{opacity:1}100%{transform:rotate(23deg) scaleY(1);opacity:0}}
-@keyframes clawFlash{0%,100%{opacity:0}20%,65%{opacity:1}}
+/* ===== ACCESOS DEL CLUB Y MOVIMIENTO DEL ESCUDO ===== */
+.crest-ring{cursor:default;transition:transform .35s ease,box-shadow .35s ease}
+.crest-ring img{transition:transform .35s ease,filter .35s ease}
+.crest-ring:hover{transform:translateY(-5px) scale(1.035);box-shadow:0 0 0 18px #ffffff0c,0 0 75px #d4f6ff88}
+.crest-ring:hover img{transform:rotate(-3deg) scale(1.04);filter:drop-shadow(0 8px 12px #06334b55)}
 .area-card,[data-category-area]{cursor:pointer}
 .area-card:focus-visible,[data-category-area]:focus-visible{outline:3px solid #ffda75;outline-offset:4px}
 .category-card{cursor:pointer}
