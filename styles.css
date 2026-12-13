@@ -20,3 +20,88 @@
 .button.disabled { opacity:.55; cursor:not-allowed; pointer-events:none; filter:grayscale(.25); }
 .photo-request-button { margin:12px 0 0 8px; }
 @media(max-width:760px){.photo-request-button{margin:10px 0 0;}}
+
+
+/* ===== EXPERIENCIA CELESTE 2.0 · movimiento sutil, sin audio ni vibraciones ===== */
+:root{
+ --sky:#35b9ee;--sky-dark:#087fb4;--sky-light:#e9f8ff;--ink:#071b2b;
+ --line:#d5edf8;--glow:0 18px 48px rgba(14,157,213,.17);
+}
+body{background:#f8fcff}
+::selection{background:#8de0ff;color:#062239}
+.topline{background:#061b2b}
+.site-header{background:rgba(255,255,255,.91);backdrop-filter:blur(18px);border-bottom:1px solid rgba(53,185,238,.13)}
+.brand img{filter:drop-shadow(0 5px 8px #0c719326)}
+.main-nav a{position:relative;padding:12px 0}
+.main-nav a:after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:2px;background:var(--sky);transition:right .25s ease}
+.main-nav a:hover:after{right:0}
+.hero{background:#087fb4;isolation:isolate}
+.hero-shape{background:
+ radial-gradient(circle at 78% 26%,rgba(179,239,255,.35),transparent 25%),
+ radial-gradient(circle at 65% 90%,rgba(0,74,127,.34),transparent 35%),
+ linear-gradient(120deg,#087fb4 0%,#20aee5 48%,#69d5f8 100%)}
+.hero:before,.hero:after{animation:orbit 22s linear infinite}
+.hero:after{animation-direction:reverse;animation-duration:28s}
+.hero h1{ text-shadow:0 8px 28px rgba(0,45,78,.16)}
+.hero-copy p{max-width:570px}
+.eyebrow-dot{box-shadow:0 0 0 6px #ffffff20;animation:pulse 2.2s ease-in-out infinite}
+.crest-ring{box-shadow:0 0 0 18px #ffffff0c,0 0 65px #b9efff4a;animation:float 5s ease-in-out infinite}
+.button,.filter,.quick-grid>a,.area-card,.category-card,.match-card,.result-card,.info-panel,.photo-frame,.insta-handle{
+ transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,border-color .24s ease,background-color .24s ease;
+}
+.button{border-radius:999px;box-shadow:0 7px 18px #06334b20;position:relative;overflow:hidden}
+.button:hover{transform:translateY(-5px) scale(1.025);box-shadow:0 14px 28px #06334b30}
+.button:active,.filter:active{transform:translateY(-1px) scale(.985)}
+.button:focus-visible,.filter:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #ffda75;outline-offset:3px}
+.quick-grid>a{border-radius:15px;margin:12px 7px;padding:18px;background:#fff;border:1px solid #e0f2fa;box-shadow:0 7px 22px #0b52700a}
+.quick-grid>a:first-child{border-left:1px solid #e0f2fa}
+.quick-grid>a:hover{transform:translateY(-6px);box-shadow:var(--glow);border-color:#9bdef6}
+.quick-icon{background:linear-gradient(145deg,#dff6ff,#aee8ff);box-shadow:inset 0 0 0 1px #fff}
+.section{position:relative}
+.section-heading h2,.split-section h2,.photo-copy h2{letter-spacing:-2px}
+.area-card{border-radius:22px;min-height:270px;box-shadow:0 12px 28px #06456a17}
+.area-card:before{content:"";position:absolute;inset:-80% -40%;background:linear-gradient(115deg,transparent 42%,#ffffff1c 50%,transparent 58%);transform:translateX(-55%) rotate(12deg);transition:transform .7s ease}
+.area-card:hover{transform:translateY(-9px);box-shadow:0 22px 40px #06456a30}
+.area-card:hover:before{transform:translateX(55%) rotate(12deg)}
+.area-card:nth-child(2){background:linear-gradient(145deg,#087fb4,#20aee5)}
+.area-card:nth-child(3){background:linear-gradient(145deg,#071b2b,#123d58)}
+.area-card:nth-child(4){background:linear-gradient(145deg,#159bd0,#54c8f1)}
+.filter{border-radius:999px;padding:10px 18px}
+.filter:hover{transform:translateY(-3px);box-shadow:0 8px 18px #168dc51c}
+.category-card{border-radius:17px;box-shadow:0 7px 22px #083d5b08;overflow:hidden}
+.category-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#35b9ee,#087fb4);transform:scaleY(0);transform-origin:bottom;transition:transform .25s ease}
+.category-card:hover{transform:translateY(-6px);box-shadow:var(--glow);border-color:#a6e2f8}
+.category-card:hover:before{transform:scaleY(1)}
+.match-card{border-radius:16px;box-shadow:0 5px 18px #06334b08}
+.match-card:hover{transform:translateX(5px);border-color:#8bd9f6;box-shadow:var(--glow)}
+.results-section{background:radial-gradient(ellipse at 85% 0%,#12577a 0%,transparent 38%),#071b2b}
+.result-card{border-radius:15px}
+.result-card:hover{transform:translateY(-4px);background:#203c4d;border-color:#46bce9;box-shadow:0 12px 28px #0003}
+.info-panel{border-radius:20px;overflow:hidden;box-shadow:0 18px 45px #0b557018}
+.panel-top{background:linear-gradient(100deg,#087fb4,#35b9ee)}
+.training-row:hover{background:#f0faff}
+.cta-band{background:radial-gradient(circle at 85% 20%,#9ce8ff77,transparent 27%),linear-gradient(115deg,#087fb4,#35b9ee 65%,#75d9fa)}
+.button-dark{background:#071b2b}
+.photo-placeholder{border-radius:24px;background:radial-gradient(circle at 80% 15%,#fff,transparent 35%),linear-gradient(135deg,#d9f4ff,#a8e6ff);box-shadow:inset 0 0 0 1px #b2e8fb}
+.photo-frame{border-radius:16px;background:linear-gradient(135deg,#effbff,#d5f3ff);box-shadow:0 14px 32px #087fb422}
+.photo-frame:hover{transform:scale(1.015)}
+.insta-handle{border-radius:16px;box-shadow:0 12px 30px #0002}
+.insta-handle:hover{transform:translateY(-5px);border-color:#65cff7}
+.site-footer{border-top:1px solid #dff2fa}
+.footer-bottom{background:linear-gradient(90deg,#087fb4,#35b9ee)}
+/* Aparición progresiva al desplazarse */
+.js-reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1)}
+.js-reveal.is-visible{opacity:1;transform:translateY(0)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 5px #ffffff20}50%{box-shadow:0 0 0 9px #ffffff10}}
+@media(max-width:760px){
+ .quick-grid>a{margin:7px 4px;padding:13px 8px}
+ .area-card{border-radius:17px;min-height:225px}
+ .hero-shape{clip-path:none}
+ .main-nav{border-radius:0 0 18px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .js-reveal{opacity:1;transform:none}
+}
