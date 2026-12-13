@@ -54,8 +54,7 @@ async function loadPortalData() {
   const cached = readPublicCache();
   if (cached) {
     portalData = { ...portalData, ...cached };
-    renderAll();
-    return; // Evita golpear Apps Script en cada visita durante la ventana de caché.
+    renderAll(); // Mostrar contenido de inmediato mientras se valida la versión actual.
   }
 
   try {
