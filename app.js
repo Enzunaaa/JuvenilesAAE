@@ -265,5 +265,6 @@ function setupMenu() {
 document.addEventListener("DOMContentLoaded", () => {
   setupFilters();
   setupMenu();
+  setupMotion();
   loadPortalData();
 });
