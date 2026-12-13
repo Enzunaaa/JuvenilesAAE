@@ -152,9 +152,8 @@ body{background:#f8fcff}
  .predio-image{min-height:230px}
  .predio-copy{padding:27px 22px}
  .predio-facts{grid-template-columns:1fr 1fr}
- .crest-trigger{width:190px;height:190px}
+ .crest-ring{width:190px;height:190px}
 }
 @media(prefers-reduced-motion:reduce){
- .crest-trigger img,.predio-image img{transition:none}
- .crest-trigger.claw-active .lion-claw,.crest-trigger.claw-active .lion-claw i{animation:none;opacity:1;transform:rotate(23deg) scaleY(1)}
+ .crest-ring img,.predio-image img{transition:none}
 }
