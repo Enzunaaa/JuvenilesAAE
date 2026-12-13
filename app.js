@@ -100,11 +100,11 @@ function categoryList() {
 function renderCategories() {
   const list = categoryList().filter(c => activeArea === "Todas" || c.area === activeArea);
   $("categoryGrid").innerHTML = list.length ? list.map(c => `
-    <article class="category-card">
+    <article class="category-card" data-category-area="${escapeHTML(c.area || "")}" tabindex="0" role="link" aria-label="Ver actividad de ${escapeHTML(c.categoria || c.nombre || "esta categoría")}">
       <span class="cat-area">${escapeHTML(c.area || "JUVENILES")}</span>
       <h3>${escapeHTML(c.categoria || c.nombre || "Categoría")}</h3>
       <p>${escapeHTML(c.descripcion || "Información del plantel y actividad deportiva.")}</p>
-      <a href="#fixture" data-category="${escapeHTML(c.categoria || c.nombre || "")}">CONSULTAR ACTIVIDAD ↗</a>
+      <span class="category-card-cta">CONSULTAR ACTIVIDAD ↗</span>
     </article>`).join("") : `<div class="empty-state">Todavía no hay categorías cargadas en esta sección.</div>`;
 }
 
@@ -197,6 +197,37 @@ function setupFilters() {
     e.preventDefault();
     openArea(card.dataset.areaCard);
   });
+
+  const openCategoryActivity = card => {
+    if (!card) return;
+    const area = card.dataset.categoryArea;
+    if (area) {
+      activeFixtureArea = area;
+      $("fixtureFilters").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.filter === area));
+      renderFixture();
+    }
+    $("fixture").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("categoryGrid").addEventListener("click", e => {
+    const card = e.target.closest("[data-category-area]");
+    if (card) openCategoryActivity(card);
+  });
+  $("categoryGrid").addEventListener("keydown", e => {
+    const card = e.target.closest("[data-category-area]");
+    if (!card || (e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault();
+    openCategoryActivity(card);
+  });
+
+  const crest = $("crestTrigger");
+  if (crest) {
+    crest.addEventListener("click", () => {
+      crest.classList.remove("claw-active");
+      void crest.offsetWidth;
+      crest.classList.add("claw-active");
+      window.setTimeout(() => crest.classList.remove("claw-active"), 1250);
+    });
+  }
 }
 
 function setupMotion() {
